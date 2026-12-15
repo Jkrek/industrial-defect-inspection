@@ -1,0 +1,81 @@
+"""Local inspection dashboard and JSON service."""
+import argparse
+import base64
+from collections import deque
+from io import BytesIO
+import json
+import os
+from threading import Lock
+
+from flask import Flask, request, send_file, jsonify
+import numpy as np
+from PIL import Image, UnidentifiedImageError
+
+from inspection import Inspector, ResNetPatches, benchmark, dataset, sample, texture
+
+
+def build():
+    mode = os.getenv("FEATURES", "texture")
+    if mode not in ("texture", "resnet"):
+        raise ValueError("FEATURES must be texture or resnet")
+    if mode == "resnet":
+        import torch
+        torch.set_num_threads(2)
+    fit, calibration, test = dataset(os.getenv("MVTEC"))
+    model = Inspector(fit, calibration, ResNetPatches() if mode == "resnet" else texture)
+    return model, test
+
+
+def create_app():
+    app = Flask(__name__, static_folder=None)
+    app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024
+    model, _ = build()
+    history = deque(maxlen=100)
+    lock = Lock()
+
+    @app.get("/")
+    def home():
+        return send_file("index.html")
+
+    @app.get("/metrics")
+    def metrics():
+        with lock:
+            rows = list(history)
+        return jsonify(count=len(rows), alerts=sum(x[0] for x in rows),
+                       p95_ms=float(np.percentile([x[1] for x in rows], 95)) if rows else None)
+
+    @app.post("/inspect")
+    def inspect_image():
+        example = request.args.get("example")
+        if example in ("good", "scratch", "faint"):
+            image = sample(223 if example == "faint" else 225, example != "good")
+        else:
+            try:
+                with Image.open(BytesIO(request.get_data()), formats=["PNG", "JPEG"]) as source:
+                    if source.width * source.height > 12_000_000:
+                        return jsonify(error="Maximum 12 megapixels"), 413
+                    image = source.convert("RGB")
+            except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+                return jsonify(error="Send PNG or JPEG bytes"), 400
+        result = model.score(image)
+        alert = result["score"] > model.threshold
+        with lock:
+            history.append((alert, result["ms"]))
+        buf = BytesIO()
+        image.resize((256, 256)).save(buf, "PNG")
+        return jsonify(**result, alert=alert, threshold=model.threshold,
+                       features=os.getenv("FEATURES", "texture"),
+                       source="MVTec" if os.getenv("MVTEC") else "Synthetic",
+                       preview=base64.b64encode(buf.getvalue()).decode())
+
+
+    return app
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--benchmark", action="store_true")
+    if parser.parse_args().benchmark:
+        print(json.dumps(benchmark(*build()), indent=2))
+    else:
+        create_app().run(port=8080)

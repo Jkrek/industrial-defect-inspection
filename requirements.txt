@@ -1,0 +1,6 @@
+numpy>=1.26,<3
+Pillow>=10,<13
+scikit-learn>=1.4,<2
+Flask>=3,<4
+gunicorn>=23,<26
+threadpoolctl>=3,<4

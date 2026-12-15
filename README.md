@@ -1,2 +1,65 @@
-# industrial-defect-inspection
-Visual inspection with PatchCore, a pixel baseline, anomaly heatmaps and a local API. Includes an offline demo and an MVTec AD evaluation pipeline.
+# Industrial defect inspection
+
+**How small a scratch can a normal-only detector catch?** Fit a bank of patches from clean images, inspect a panel in the browser and see which region triggered review. Compare a fast texture descriptor with a pretrained PatchCore variant and a pixel baseline.
+
+## Run the dashboard
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest -v
+python app.py
+```
+
+Open [localhost:8080](http://localhost:8080). Switch between the clean and scratched panel, then try **Faint scratch**. The default detector misses this example. The overlay shows distances on a 16 × 16 grid, not a pixel-level segmentation.
+
+Alternatively run `docker build -t inspection .` and `docker run --rm -p 127.0.0.1:8080:8080 inspection` for the lightweight demo.
+
+```mermaid
+flowchart TD
+  A[Normal training images] --> B[Local descriptors]
+  B --> C[256 representative patches]
+  D[New image] --> E[Nearest patch distances]
+  C --> E
+  E --> F[Heatmap and max distance]
+  G[Held-out normal scores] --> H[95th percentile threshold]
+  F --> I[Review decision]
+  H --> I
+```
+
+## Synthetic benchmark
+
+Run `python app.py --benchmark`. Seeds 0–31 build the reference, 32–51 calibrate the threshold and 52–151 supply 50 clean and 50 scratched images. No defect labels enter the fit.
+
+| Method | Image AUROC | Recall | False alarm rate |
+|---|---:|---:|---:|
+| Maximum pixel deviation from mean image | 0.9468 | — | — |
+| Texture patch memory | 0.9860 | 94% | 14% |
+
+Local texture scoring took **0.46 ms median and 3.28 ms p95** on one CPU run, including resizing and feature extraction, excluding HTTP and file decoding. Timing varies by machine. Twenty calibration images give a noisy threshold. A nominal 5% upper tail yielded seven false alarms among 50 clean test images.
+
+## Evaluate a real category
+
+Obtain [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) under its dataset terms. Keep the data outside the repository. Point MVTEC to one unpacked category with train/good and test subdirectories.
+
+```bash
+pip install -r requirements-deep.txt
+export MVTEC=/path/to/mvtec/bottle
+export FEATURES=resnet
+OPENBLAS_NUM_THREADS=1 python app.py --benchmark
+python app.py
+```
+
+The first run downloads torchvision’s ImageNet ResNet-18 weights. The [PatchCore](https://arxiv.org/abs/2106.08265) variant pools layer 2 and 3 features, projects them for farthest-first selection and searches the original vectors. It uses maximum nearest-neighbor distance without neighborhood reweighting. The fit uses up to 100 shuffled normal images with one fifth reserved for calibration. All test PNGs are scored. Unset FEATURES to run the texture comparison on the same data.
+
+## API and monitoring
+
+```bash
+curl --data-binary @panel.png http://localhost:8080/inspect
+curl http://localhost:8080/metrics
+```
+
+POST accepts raw JPEG or PNG bytes up to 4 MiB and 12 megapixels. The response includes the score, threshold, alert, heat grid, preview and latency. GET reports per-process counts and p95 over the last 100 requests. Alert volume alone cannot measure accuracy without labels.
+
+The 128 × 128 resize loses fine detail. These synthetic results do not establish factory performance. Validate separately for each material, camera and lighting setup. Keep this experimental service local.

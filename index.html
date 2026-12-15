@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface inspection</title>
+<style>
+*{box-sizing:border-box}body{margin:5vh auto;padding:0 5vw;max-width:1080px;background:#0c1420;color:#ecf4ff;font:16px/1.6 system-ui}
+h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;margin:0}small,figcaption{color:#76e5ca;font:14px monospace;letter-spacing:.05em}
+button,label{display:inline-block;background:#183047;border:1px solid #40546e;border-radius:6px;color:inherit;padding:10px 16px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+button:hover,label:hover{background:#295072}section{display:grid;grid-template-columns:1fr 1fr;gap:4%}figure{margin:22px 0}canvas{width:100%;border-radius:8px}p{color:#bed0e3}
+input{max-width:100%}strong{color:#ffbe83}
+</style>
+<small>VISION LAB &nbsp; / &nbsp; 01</small><h1>Surface inspection</h1>
+<p id="mode"></p>
+<button onclick="run('good')">Clean panel</button><button onclick="run('scratch')">Scratched panel</button>
+<button onclick="run('faint')">Faint scratch</button>
+<label>Inspect file <input type="file" accept="image/png,image/jpeg" onchange="run('',this.files[0])"></label>
+<section><figure><canvas id="raw" width="256" height="256"></canvas><figcaption>INPUT</figcaption></figure>
+<figure><canvas id="map" width="256" height="256"></canvas><figcaption>LOCAL DISTANCE · HOTTER = HIGHER</figcaption></figure></section>
+<div id="result" role="status"></div><p id="stats"></p>
+<p>Experimental detector. Example panels are synthetic. Only compare inputs from the same distribution as the reference images.</p>
+<script>
+const el=id=>document.getElementById(id)
+let serial=0
+async function run(example,body){
+ const id=++serial
+ el('result').textContent='Scoring…'
+ try{
+ const r=await fetch('/inspect?example='+example,{method:'POST',body})
+ if(!r.ok)throw Error('Use a PNG or JPEG under 4 MiB and 12 megapixels.')
+ const data=await r.json(),im=new Image()
+ im.src='data:image/png;base64,'+data.preview
+ await im.decode()
+ const m=await (await fetch('/metrics')).json()
+ if(id!==serial)return
+ el('mode').textContent=data.source+' reference images · '+data.features+' features'
+ const ctx=el('map').getContext('2d')
+ for(const c of [ctx,el('raw').getContext('2d')])c.drawImage(im,0,0)
+ data.heat.forEach((row,y)=>row.forEach((v,x)=>{
+ ctx.fillStyle='rgba(255,72,12,'+Math.min(.9,.38*v/Math.max(data.threshold,1e-9))+')'
+ ctx.fillRect(x*16,y*16,16,16)}))
+ el('result').textContent=(data.alert?'Review':'Within threshold')+' · Score '+data.score.toFixed(4)+' / threshold '+data.threshold.toFixed(4)+' · '+data.ms.toFixed(2)+' ms'
+ el('stats').textContent='Last '+m.count+' requests · '+m.alerts+' flagged · p95 '+m.p95_ms.toFixed(2)+' ms'
+ }catch(e){if(id===serial)el('result').textContent=e.message}
+}
+run('scratch')
+</script></html>
