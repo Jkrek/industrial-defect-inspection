@@ -2,6 +2,8 @@
 
 **How small a scratch can a normal-only detector catch?** Fit a bank of patches from clean images, inspect a panel in the browser and see which region triggered review. Compare a fast texture descriptor with a pretrained PatchCore variant and a pixel baseline.
 
+![Synthetic panel examples, patch heatmaps and missed defect](demo.gif)
+
 ## Run the dashboard
 
 ```bash
@@ -36,6 +38,9 @@ Run `python app.py --benchmark`. Seeds 0–31 build the reference, 32–51 calib
 |---|---:|---:|---:|
 | Maximum pixel deviation from mean image | 0.9468 | — | — |
 | Texture patch memory | 0.9860 | 94% | 14% |
+| ResNet-18 patch memory | 1.0000 | 100% | 4% |
+
+[The CPU benchmark in CI](https://github.com/Jkrek/industrial-defect-inspection/actions/runs/49464310468) measured p95 latency of 0.46 ms for texture and 6.32 ms for ResNet-18 on the same runner. Perfect ranking on these simple scratches still left two false alarms at the calibration threshold.
 
 Local texture scoring took **0.46 ms median and 3.28 ms p95** on one CPU run, including resizing and feature extraction, excluding HTTP and file decoding. Timing varies by machine. Twenty calibration images give a noisy threshold. A nominal 5% upper tail yielded seven false alarms among 50 clean test images.
 
