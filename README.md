@@ -71,6 +71,6 @@ The 128 × 128 resize loses fine detail. These synthetic results do not establis
 
 ### Reproduce the two-category experiment
 
-For non-commercial research only. [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) by Bergmann et al., CVPR 2019, is provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [Parquet mirror](https://huggingface.co/datasets/BrachioLab/mvtec-ad) is used for convenience. No images are committed.
+For non-commercial research only. [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) by Bergmann et al., CVPR 2019, is provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [public image mirror](https://huggingface.co/datasets/foersben/mvtec-ad) is used for convenience. No images are committed.
 
-After installing the deep requirements, install `pyarrow huggingface_hub` and run `python mvtec_eval.py`. Each category uses 80 normal fit images, 20 separate calibration images and the full test split. The report records the mirror revision. File order and resizing can differ from a local PNG run.
+After installing the deep requirements, install `huggingface_hub` and run `python mvtec_eval.py`. Each category uses 80 normal fit images, 20 separate calibration images and the full test split. The report records the mirror revision. File order and resizing can differ from a local PNG run.

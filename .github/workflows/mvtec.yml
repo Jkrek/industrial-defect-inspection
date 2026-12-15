@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install torch==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -r requirements.txt pyarrow huggingface_hub
+      - run: pip install -r requirements.txt huggingface_hub
       - run: HF_HUB_DISABLE_XET=1 python mvtec_eval.py
       - uses: actions/upload-artifact@v4
         with:
