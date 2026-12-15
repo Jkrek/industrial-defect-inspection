@@ -68,3 +68,9 @@ curl http://localhost:8080/metrics
 POST accepts raw JPEG or PNG bytes up to 4 MiB and 12 megapixels. The response includes the score, threshold, alert, heat grid, preview and latency. GET reports per-process counts and p95 over the last 100 requests. Alert volume alone cannot measure accuracy without labels.
 
 The 128 × 128 resize loses fine detail. These synthetic results do not establish factory performance. Validate separately for each material, camera and lighting setup. Keep this experimental service local.
+
+### Reproduce the two-category experiment
+
+For non-commercial research only. [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) by Bergmann et al., CVPR 2019, is provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [Parquet mirror](https://huggingface.co/datasets/BrachioLab/mvtec-ad) is used for convenience. No images are committed.
+
+After installing the deep requirements, install `pyarrow huggingface_hub` and run `python mvtec_eval.py`. Each category uses 80 normal fit images, 20 separate calibration images and the full test split. The report records the mirror revision. File order and resizing can differ from a local PNG run.
