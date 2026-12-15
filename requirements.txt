@@ -4,3 +4,4 @@ scikit-learn>=1.4,<2
 Flask>=3,<4
 gunicorn>=23,<26
 threadpoolctl>=3,<4
+prometheus-client>=0.20,<1

@@ -85,3 +85,9 @@ The 128 × 128 resize loses fine detail. These synthetic results do not establis
 For non-commercial research only. [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) by Bergmann et al., CVPR 2019, is provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [public image mirror](https://huggingface.co/datasets/foersben/mvtec-ad) is used for convenience. No images are committed.
 
 After installing the deep requirements, install `huggingface_hub` and run `python mvtec_eval.py`. Each category uses 80 normal fit images, 20 separate calibration images and the full test split. The report records the mirror revision. File order and resizing can differ from a local PNG run.
+
+## Local service monitoring
+
+Run `docker compose up --build -d`, then `python load_demo.py`. The benchmark warms up the synthetic detector, alternates two known examples and checks each response at one and four concurrent clients. It measures end-to-end latency over loopback, including preview encoding. The default Gunicorn configuration runs one worker with two threads. The in-memory counters are per process.
+
+[Prometheus](http://localhost:9090) scrapes `/prometheus` every five seconds. Try `sum by (result) (inspection_decisions_total)` for decision counts, or `histogram_quantile(0.95, rate(inspection_seconds_bucket[5m]))` for recent model latency. The readiness check is available at `/ready`. No image data is exported as metrics. Stop the stack with `docker compose down`. Keep these demo services on loopback.

@@ -37,3 +37,7 @@ class InspectionTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
         for case, expected in [("good", False), ("scratch", True), ("faint", False)]:
             self.assertEqual(client.post("/inspect?example=" + case).json["alert"], expected)
+        self.assertTrue(client.get("/ready").json["ready"])
+        metrics = client.get("/prometheus").text
+        self.assertIn("inspection_seconds_count 4.0", metrics)
+        self.assertIn('inspection_decisions_total{result="review"}', metrics)
