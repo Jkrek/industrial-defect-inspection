@@ -4,6 +4,17 @@
 
 ![Synthetic panel examples, patch heatmaps and missed defect](demo.gif)
 
+## Real inspection images
+
+[Benchmark run](https://github.com/Jkrek/industrial-defect-inspection/actions/runs/49469285072) · [Full metrics](benchmarks/mvtec.json)
+
+| MVTec AD category | Test images | Pixel AUROC | Texture AUROC | ResNet AUROC | ResNet recall | False alarm rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Bottle | 83 | 0.856 | 0.910 | 0.993 | 98.4% | 5.0% |
+| Hazelnut | 110 | 0.890 | 0.916 | 0.986 | 80.0% | 2.5% |
+
+The ResNet variant ranked defects well in both categories. At the 95th percentile of 20 calibration scores, it missed **14 of 70 defective hazelnuts** and **1 of 63 defective bottles**. A threshold chosen on one small sample needs additional validation before deployment. On this CPU runner, p95 scoring latency was 9.1–9.5 ms for ResNet versus 0.63 ms for texture.
+
 ## Run the dashboard
 
 ```bash
