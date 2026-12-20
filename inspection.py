@@ -6,6 +6,8 @@ import numpy as np
 from PIL import Image
 from sklearn.metrics import roc_auc_score
 
+from calibration import cutoff
+
 SIZE = 128
 GRID = 16
 
@@ -79,7 +81,7 @@ def coreset(features, count):
 
 
 class Inspector:
-    def __init__(self, normal, calibration, extractor=texture, budget=256):
+    def __init__(self, normal, calibration, extractor=texture, budget=256, method="percentile", alpha=.05):
         if not normal or not calibration:
             raise ValueError("Separate fit and calibration images required")
         self.extract = extractor
@@ -87,7 +89,9 @@ class Inspector:
         self.reference = np.mean(x, axis=0)
         self.bank = coreset(np.vstack([extractor(im) for im in x]), budget)
         self.norms = (self.bank ** 2).sum(1)
-        self.threshold = float(np.quantile([self.score(im)["score"] for im in calibration], .95))
+        self.calibration = [self.score(im)["score"] for im in calibration]
+        self.method, self.alpha = method, alpha
+        self.threshold = cutoff(self.calibration, method, alpha)
 
     def score(self, image):
         start = perf_counter()
@@ -118,8 +122,9 @@ def dataset(root=None):
     return train[len(train)//5:], train[:len(train)//5], [(read(p), int(p.parent.name != "good")) for p in test]
 
 
-def benchmark(model, test):
-    rows = [model.score(im) for im, _ in test]
+def benchmark(model, test, *, rows=None):
+    if rows is None:
+        rows = [model.score(im) for im, _ in test]
     truth = np.array([label for _, label in test])
     flags = np.array([r["score"] > model.threshold for r in rows])
     return dict(images=len(rows), threshold=model.threshold,

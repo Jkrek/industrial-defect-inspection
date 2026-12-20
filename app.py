@@ -23,7 +23,8 @@ def build():
         import torch
         torch.set_num_threads(2)
     fit, calibration, test = dataset(os.getenv("MVTEC"))
-    model = Inspector(fit, calibration, ResNetPatches() if mode == "resnet" else texture)
+    model = Inspector(fit, calibration, ResNetPatches() if mode == "resnet" else texture,
+                      method=os.getenv("CALIBRATION", "percentile"))
     return model, test
 
 
@@ -80,6 +81,7 @@ def create_app():
         buf = BytesIO()
         image.resize((256, 256)).save(buf, "PNG")
         return jsonify(**result, alert=alert, threshold=model.threshold,
+                       calibration=model.method, normal_count=len(model.calibration),
                        features=os.getenv("FEATURES", "texture"),
                        source="MVTec" if os.getenv("MVTEC") else "Synthetic",
                        preview=base64.b64encode(buf.getvalue()).decode())

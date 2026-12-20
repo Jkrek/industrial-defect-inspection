@@ -31,7 +31,7 @@ async function run(example,body){
  await im.decode()
  const m=await (await fetch('/metrics')).json()
  if(id!==serial)return
- el('mode').textContent=data.source+' reference images · '+data.features+' features'
+ el('mode').textContent=data.source+' reference images · '+data.features+' features · '+data.calibration+' threshold from '+data.normal_count+' clean images'
  const ctx=el('map').getContext('2d')
  for(const c of [ctx,el('raw').getContext('2d')])c.drawImage(im,0,0)
  data.heat.forEach((row,y)=>row.forEach((v,x)=>{
