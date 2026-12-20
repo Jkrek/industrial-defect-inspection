@@ -22,7 +22,8 @@ def build():
     if mode == "resnet":
         import torch
         torch.set_num_threads(2)
-    fit, calibration, test = dataset(os.getenv("MVTEC"))
+    count = os.getenv("CALIBRATION_COUNT")
+    fit, calibration, test = dataset(os.getenv("MVTEC"), int(count) if count else None)
     model = Inspector(fit, calibration, ResNetPatches() if mode == "resnet" else texture,
                       method=os.getenv("CALIBRATION", "percentile"))
     return model, test

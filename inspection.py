@@ -103,9 +103,14 @@ class Inspector:
                     heat=heat.tolist(), ms=(perf_counter() - start) * 1000)
 
 
-def dataset(root=None):
+def dataset(root=None, calibration_count=None):
+    if calibration_count not in (None, 20, 100):
+        raise ValueError("Choose 20 or 100 calibration images")
     if root is None:
-        return ([sample(i) for i in range(32)], [sample(i) for i in range(32, 52)],
+        seeds = list(range(32, 52))
+        if calibration_count == 100:
+            seeds.extend(range(152, 232))
+        return ([sample(i) for i in range(32)], [sample(i) for i in seeds],
                 [(sample(i, i % 2), i % 2) for i in range(52, 152)])
     root = Path(root)
 
@@ -119,7 +124,13 @@ def dataset(root=None):
     if len(paths) < 10 or len({p.parent.name == "good" for p in test}) != 2:
         raise ValueError("Expected train/good and test/{good,defect} PNGs in one MVTec category")
     train = [read(p) for p in paths[:100]]
-    return train[len(train)//5:], train[:len(train)//5], [(read(p), int(p.parent.name != "good")) for p in test]
+    split = len(train) // 5
+    if calibration_count and len(paths) < 80 + calibration_count:
+        raise ValueError("Need 80 fit images plus the requested calibration images")
+    calibration = train[:split]
+    if calibration_count == 100:
+        calibration.extend(read(p) for p in paths[100:180])
+    return train[split:], calibration, [(read(p), int(p.parent.name != "good")) for p in test]
 
 
 def benchmark(model, test, *, rows=None):

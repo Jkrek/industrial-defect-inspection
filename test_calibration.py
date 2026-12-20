@@ -49,3 +49,28 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(row["calibration"], "conformal")
         self.assertEqual(row["normal_count"], 20)
         self.assertEqual(row["alert"], row["score"] > row["threshold"])
+
+    def test_published_report(self):
+        import json
+        from pathlib import Path
+        from xml.etree import ElementTree
+        from plot_calibration import chart
+
+        report = json.loads(Path("benchmarks/calibration.json").read_text())
+        ElementTree.fromstring(chart(report))
+        self.assertEqual(chart(report), Path("benchmarks/calibration.svg").read_text())
+        for category in ("bottle", "hazelnut"):
+            for result in report[category].values():
+                for policy in result["calibration"]["policies"].values():
+                    point = policy["fixed"]
+                    self.assertEqual(sum(d["missed"] for d in point["by_defect"].values()), point["missed"])
+                    self.assertEqual(point["defective"] + point["good"], result["images"])
+                    self.assertAlmostEqual(1 - point["missed"]/point["defective"], point["recall"])
+                    self.assertAlmostEqual(point["false_alarms"]/point["good"], point["false_alarm"])
+
+    def test_expanded_split(self):
+        from inspection import dataset
+        fit, calibration, test = dataset(calibration_count=100)
+        self.assertEqual((len(fit), len(calibration), len(test)), (32, 100, 100))
+        images = [im.tobytes() for im in fit + calibration + [x for x, _ in test]]
+        self.assertEqual(len(set(images)), len(images))

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 328" role="img"
+ aria-labelledby="title desc">
+<title id="title">Hazelnut recall over 200 calibration samples</title>
+<desc id="desc">Each line spans the 10th to 90th percentile. Dots show medians. More calibration images narrow the range.</desc>
+<rect width="900" height="328" rx="14" fill="#0d192a"/>
+<g font-family="system-ui, sans-serif" fill="#edf5ff" font-size="16">
+<text x="32" y="38" fill="#7fe6cc" font-size="14" letter-spacing="2">MVTEC AD  /  HAZELNUT  /  RESNET-18</text>
+<text x="32" y="76" font-size="26" font-weight="650">How much does recall depend on the calibration set?</text>
+<text x="32" y="105" fill="#b9cce3">200 resamples · Bar spans p10 to p90 · Dot marks the median · Same 70 defects</text>
+<path d="M253.0 140v135" stroke="#334660"/>
+<text x="253.0" y="303" text-anchor="middle" fill="#b9cce3">60%</text>
+<path d="M357.0 140v135" stroke="#334660"/>
+<text x="357.0" y="303" text-anchor="middle" fill="#b9cce3">70%</text>
+<path d="M461.0 140v135" stroke="#334660"/>
+<text x="461.0" y="303" text-anchor="middle" fill="#b9cce3">80%</text>
+<path d="M565.0 140v135" stroke="#334660"/>
+<text x="565.0" y="303" text-anchor="middle" fill="#b9cce3">90%</text>
+<path d="M669.0 140v135" stroke="#334660"/>
+<text x="669.0" y="303" text-anchor="middle" fill="#b9cce3">100%</text>
+<text x="32" y="164">Percentile · 20</text>
+<path d="M431.29 158H639.29" stroke="#ffbf87" stroke-width="8" stroke-linecap="round"/>
+<circle cx="579.86" cy="158" r="8" stroke="#0d192a" stroke-width="3" fill="#ffbf87"/>
+<text x="864" text-anchor="end" y="164" fill="#ffbf87">77.1% – 97.1%</text>
+<text x="32" y="212">Conformal · 20</text>
+<path d="M312.43 206H624.43" stroke="#8ebcff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="446.14" cy="206" r="8" stroke="#0d192a" stroke-width="3" fill="#8ebcff"/>
+<text x="864" text-anchor="end" y="212" fill="#8ebcff">65.7% – 95.7%</text>
+<text x="32" y="260">Conformal · 100</text>
+<path d="M446.14 254H475.86" stroke="#72e1c6" stroke-width="8" stroke-linecap="round"/>
+<circle cx="461.00" cy="254" r="8" stroke="#0d192a" stroke-width="3" fill="#72e1c6"/>
+<text x="864" text-anchor="end" y="260" fill="#72e1c6">78.6% – 81.4%</text>
+</g></svg>

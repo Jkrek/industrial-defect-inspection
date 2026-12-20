@@ -1,0 +1,548 @@
+{
+  "source": "foersben/mvtec-ad",
+  "revision": "c75b39616f84db43677bcc8228caaafaf5096d7f",
+  "bottle": {
+    "texture": {
+      "images": 83,
+      "threshold": 0.05892112869769335,
+      "pixel_auc": 0.8555555555555555,
+      "score_auc": 0.9095238095238095,
+      "recall": 0.8571428571428571,
+      "false_alarm": 0.15,
+      "p50_ms": 0.7216070000026775,
+      "p95_ms": 0.7794643999972095,
+      "calibration": {
+        "pool": 120,
+        "repeats": 200,
+        "seed": 42,
+        "alpha": 0.05,
+        "policies": {
+          "percentile_20": {
+            "fixed": {
+              "threshold": 0.05892112869769335,
+              "false_alarms": 3,
+              "good": 20,
+              "missed": 9,
+              "defective": 63,
+              "recall": 0.8571428571428571,
+              "false_alarm": 0.15,
+              "by_defect": {
+                "broken_large": {
+                  "missed": 1,
+                  "total": 20
+                },
+                "broken_small": {
+                  "missed": 0,
+                  "total": 22
+                },
+                "contamination": {
+                  "missed": 8,
+                  "total": 21
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.7777777777777778,
+                0.8571428571428571,
+                0.922222222222222
+              ],
+              "false_alarm": [
+                0.05,
+                0.15,
+                0.4
+              ]
+            }
+          },
+          "conformal_20": {
+            "fixed": {
+              "threshold": 0.060011930763721466,
+              "false_alarms": 3,
+              "good": 20,
+              "missed": 10,
+              "defective": 63,
+              "recall": 0.8412698412698413,
+              "false_alarm": 0.15,
+              "by_defect": {
+                "broken_large": {
+                  "missed": 1,
+                  "total": 20
+                },
+                "broken_small": {
+                  "missed": 0,
+                  "total": 22
+                },
+                "contamination": {
+                  "missed": 9,
+                  "total": 21
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.6507936507936508,
+                0.7777777777777778,
+                0.8888888888888888
+              ],
+              "false_alarm": [
+                0.05,
+                0.05,
+                0.35
+              ]
+            }
+          },
+          "conformal_100": {
+            "fixed": {
+              "threshold": 0.06092764064669609,
+              "false_alarms": 2,
+              "good": 20,
+              "missed": 13,
+              "defective": 63,
+              "recall": 0.7936507936507936,
+              "false_alarm": 0.1,
+              "by_defect": {
+                "broken_large": {
+                  "missed": 1,
+                  "total": 20
+                },
+                "broken_small": {
+                  "missed": 1,
+                  "total": 22
+                },
+                "contamination": {
+                  "missed": 11,
+                  "total": 21
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.7936507936507936,
+                0.8253968253968254,
+                0.8412698412698413
+              ],
+              "false_alarm": [
+                0.1,
+                0.15,
+                0.15
+              ]
+            }
+          }
+        }
+      }
+    },
+    "resnet18": {
+      "images": 83,
+      "threshold": 1.688343209028244,
+      "pixel_auc": 0.8555555555555555,
+      "score_auc": 0.9928571428571429,
+      "recall": 0.9841269841269841,
+      "false_alarm": 0.05,
+      "p50_ms": 7.60561799998527,
+      "p95_ms": 8.099664699983578,
+      "calibration": {
+        "pool": 120,
+        "repeats": 200,
+        "seed": 42,
+        "alpha": 0.05,
+        "policies": {
+          "percentile_20": {
+            "fixed": {
+              "threshold": 1.688343209028244,
+              "false_alarms": 1,
+              "good": 20,
+              "missed": 1,
+              "defective": 63,
+              "recall": 0.9841269841269841,
+              "false_alarm": 0.05,
+              "by_defect": {
+                "broken_large": {
+                  "missed": 0,
+                  "total": 20
+                },
+                "broken_small": {
+                  "missed": 0,
+                  "total": 22
+                },
+                "contamination": {
+                  "missed": 1,
+                  "total": 21
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.9682539682539683,
+                0.9841269841269841,
+                0.9841269841269841
+              ],
+              "false_alarm": [
+                0.05,
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "conformal_20": {
+            "fixed": {
+              "threshold": 1.7536659240722656,
+              "false_alarms": 1,
+              "good": 20,
+              "missed": 2,
+              "defective": 63,
+              "recall": 0.9682539682539683,
+              "false_alarm": 0.05,
+              "by_defect": {
+                "broken_large": {
+                  "missed": 0,
+                  "total": 20
+                },
+                "broken_small": {
+                  "missed": 0,
+                  "total": 22
+                },
+                "contamination": {
+                  "missed": 2,
+                  "total": 21
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.9523809523809523,
+                0.9682539682539683,
+                0.9841269841269841
+              ],
+              "false_alarm": [
+                0.0,
+                0.05,
+                0.15
+              ]
+            }
+          },
+          "conformal_100": {
+            "fixed": {
+              "threshold": 1.734619140625,
+              "false_alarms": 1,
+              "good": 20,
+              "missed": 1,
+              "defective": 63,
+              "recall": 0.9841269841269841,
+              "false_alarm": 0.05,
+              "by_defect": {
+                "broken_large": {
+                  "missed": 0,
+                  "total": 20
+                },
+                "broken_small": {
+                  "missed": 0,
+                  "total": 22
+                },
+                "contamination": {
+                  "missed": 1,
+                  "total": 21
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.9841269841269841,
+                0.9841269841269841,
+                0.9841269841269841
+              ],
+              "false_alarm": [
+                0.05,
+                0.05,
+                0.05
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "hazelnut": {
+    "texture": {
+      "images": 110,
+      "threshold": 0.05276331380009655,
+      "pixel_auc": 0.8903571428571428,
+      "score_auc": 0.9164285714285714,
+      "recall": 0.7714285714285715,
+      "false_alarm": 0.025,
+      "p50_ms": 0.7629575000152045,
+      "p95_ms": 0.8408493499970859,
+      "calibration": {
+        "pool": 120,
+        "repeats": 200,
+        "seed": 42,
+        "alpha": 0.05,
+        "policies": {
+          "percentile_20": {
+            "fixed": {
+              "threshold": 0.05276331380009655,
+              "false_alarms": 1,
+              "good": 40,
+              "missed": 16,
+              "defective": 70,
+              "recall": 0.7714285714285715,
+              "false_alarm": 0.025,
+              "by_defect": {
+                "crack": {
+                  "missed": 5,
+                  "total": 18
+                },
+                "cut": {
+                  "missed": 8,
+                  "total": 17
+                },
+                "hole": {
+                  "missed": 3,
+                  "total": 18
+                },
+                "print": {
+                  "missed": 0,
+                  "total": 17
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.7714285714285715,
+                0.8,
+                0.8714285714285714
+              ],
+              "false_alarm": [
+                0.025,
+                0.025,
+                0.175
+              ]
+            }
+          },
+          "conformal_20": {
+            "fixed": {
+              "threshold": 0.10824987292289734,
+              "false_alarms": 0,
+              "good": 40,
+              "missed": 38,
+              "defective": 70,
+              "recall": 0.45714285714285713,
+              "false_alarm": 0.0,
+              "by_defect": {
+                "crack": {
+                  "missed": 11,
+                  "total": 18
+                },
+                "cut": {
+                  "missed": 16,
+                  "total": 17
+                },
+                "hole": {
+                  "missed": 11,
+                  "total": 18
+                },
+                "print": {
+                  "missed": 0,
+                  "total": 17
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.45714285714285713,
+                0.7714285714285715,
+                0.8142857142857143
+              ],
+              "false_alarm": [
+                0.0,
+                0.025,
+                0.1
+              ]
+            }
+          },
+          "conformal_100": {
+            "fixed": {
+              "threshold": 0.05049167945981026,
+              "false_alarms": 1,
+              "good": 40,
+              "missed": 16,
+              "defective": 70,
+              "recall": 0.7714285714285715,
+              "false_alarm": 0.025,
+              "by_defect": {
+                "crack": {
+                  "missed": 5,
+                  "total": 18
+                },
+                "cut": {
+                  "missed": 8,
+                  "total": 17
+                },
+                "hole": {
+                  "missed": 3,
+                  "total": 18
+                },
+                "print": {
+                  "missed": 0,
+                  "total": 17
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.7714285714285715,
+                0.7714285714285715,
+                0.7714285714285715
+              ],
+              "false_alarm": [
+                0.025,
+                0.025,
+                0.025
+              ]
+            }
+          }
+        }
+      }
+    },
+    "resnet18": {
+      "images": 110,
+      "threshold": 2.838171172142029,
+      "pixel_auc": 0.8903571428571428,
+      "score_auc": 0.9857142857142858,
+      "recall": 0.8,
+      "false_alarm": 0.025,
+      "p50_ms": 7.776694499995074,
+      "p95_ms": 7.990653000008763,
+      "calibration": {
+        "pool": 120,
+        "repeats": 200,
+        "seed": 42,
+        "alpha": 0.05,
+        "policies": {
+          "percentile_20": {
+            "fixed": {
+              "threshold": 2.838171172142029,
+              "false_alarms": 1,
+              "good": 40,
+              "missed": 14,
+              "defective": 70,
+              "recall": 0.8,
+              "false_alarm": 0.025,
+              "by_defect": {
+                "crack": {
+                  "missed": 4,
+                  "total": 18
+                },
+                "cut": {
+                  "missed": 8,
+                  "total": 17
+                },
+                "hole": {
+                  "missed": 0,
+                  "total": 18
+                },
+                "print": {
+                  "missed": 2,
+                  "total": 17
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.7714285714285715,
+                0.9142857142857143,
+                0.9714285714285714
+              ],
+              "false_alarm": [
+                0.0,
+                0.075,
+                0.075
+              ]
+            }
+          },
+          "conformal_20": {
+            "fixed": {
+              "threshold": 2.9364426136016846,
+              "false_alarms": 0,
+              "good": 40,
+              "missed": 18,
+              "defective": 70,
+              "recall": 0.7428571428571429,
+              "false_alarm": 0.0,
+              "by_defect": {
+                "crack": {
+                  "missed": 6,
+                  "total": 18
+                },
+                "cut": {
+                  "missed": 10,
+                  "total": 17
+                },
+                "hole": {
+                  "missed": 0,
+                  "total": 18
+                },
+                "print": {
+                  "missed": 2,
+                  "total": 17
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.6571428571428571,
+                0.7857142857142857,
+                0.9571428571428572
+              ],
+              "false_alarm": [
+                0.0,
+                0.025,
+                0.075
+              ]
+            }
+          },
+          "conformal_100": {
+            "fixed": {
+              "threshold": 2.856565237045288,
+              "false_alarms": 1,
+              "good": 40,
+              "missed": 15,
+              "defective": 70,
+              "recall": 0.7857142857142857,
+              "false_alarm": 0.025,
+              "by_defect": {
+                "crack": {
+                  "missed": 4,
+                  "total": 18
+                },
+                "cut": {
+                  "missed": 9,
+                  "total": 17
+                },
+                "hole": {
+                  "missed": 0,
+                  "total": 18
+                },
+                "print": {
+                  "missed": 2,
+                  "total": 17
+                }
+              }
+            },
+            "p10_p50_p90": {
+              "recall": [
+                0.7857142857142857,
+                0.8,
+                0.8142857142857143
+              ],
+              "false_alarm": [
+                0.025,
+                0.025,
+                0.025
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
