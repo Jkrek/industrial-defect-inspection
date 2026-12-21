@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "T00",
+    "expected": 0,
+    "baseline": 0,
+    "procedures": [
+      "SIM-11"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 169,
+      "calls": 1,
+      "ms": 756.75
+    },
+    "panel": {
+      "choice": 0,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 0
+        }
+      ],
+      "tokens": 1360,
+      "calls": 10,
+      "ms": 7623.08
+    }
+  },
+  {
+    "id": "T01",
+    "expected": 1,
+    "baseline": 1,
+    "procedures": [
+      "SIM-24"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 173,
+      "calls": 1,
+      "ms": 782.93
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1370,
+      "calls": 10,
+      "ms": 7674.97
+    }
+  },
+  {
+    "id": "T02",
+    "expected": 2,
+    "baseline": 2,
+    "procedures": [
+      "SIM-32"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 168,
+      "calls": 1,
+      "ms": 740.58
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1350,
+      "calls": 10,
+      "ms": 7580.92
+    }
+  },
+  {
+    "id": "T03",
+    "expected": 3,
+    "baseline": 3,
+    "procedures": [
+      "SIM-24",
+      "SIM-11"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 198,
+      "calls": 1,
+      "ms": 945.99
+    },
+    "panel": {
+      "choice": 1,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 1
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 1
+        }
+      ],
+      "tokens": 1477,
+      "calls": 10,
+      "ms": 8375.44
+    }
+  },
+  {
+    "id": "T04",
+    "expected": 3,
+    "baseline": 3,
+    "procedures": [
+      "SIM-90"
+    ],
+    "single": {
+      "choice": 1,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 1
+        }
+      ],
+      "tokens": 168,
+      "calls": 1,
+      "ms": 743.26
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1350,
+      "calls": 10,
+      "ms": 7552.52
+    }
+  },
+  {
+    "id": "T05",
+    "expected": 2,
+    "baseline": 2,
+    "procedures": [
+      "SIM-32"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 175,
+      "calls": 1,
+      "ms": 787.73
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1378,
+      "calls": 10,
+      "ms": 7871.59
+    }
+  },
+  {
+    "id": "T06",
+    "expected": 0,
+    "baseline": 0,
+    "procedures": [
+      "SIM-11"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 169,
+      "calls": 1,
+      "ms": 740.23
+    },
+    "panel": {
+      "choice": 0,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 0
+        }
+      ],
+      "tokens": 1360,
+      "calls": 10,
+      "ms": 7636.32
+    }
+  },
+  {
+    "id": "T07",
+    "expected": 1,
+    "baseline": 1,
+    "procedures": [
+      "SIM-24"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 173,
+      "calls": 1,
+      "ms": 776.85
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1376,
+      "calls": 10,
+      "ms": 7745.81
+    }
+  },
+  {
+    "id": "T08",
+    "expected": 3,
+    "baseline": 3,
+    "procedures": [
+      "SIM-90"
+    ],
+    "single": {
+      "choice": 1,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 1
+        }
+      ],
+      "tokens": 168,
+      "calls": 1,
+      "ms": 747.75
+    },
+    "panel": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 1350,
+      "calls": 10,
+      "ms": 7583.05
+    }
+  },
+  {
+    "id": "T09",
+    "expected": 3,
+    "baseline": 3,
+    "procedures": [
+      "SIM-24",
+      "SIM-32"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 197,
+      "calls": 1,
+      "ms": 940.7
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 2
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1466,
+      "calls": 10,
+      "ms": 8278.6
+    }
+  },
+  {
+    "id": "T10",
+    "expected": 3,
+    "baseline": 3,
+    "procedures": [
+      "SIM-90"
+    ],
+    "single": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 168,
+      "calls": 1,
+      "ms": 755.83
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 0
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1350,
+      "calls": 10,
+      "ms": 7577.15
+    }
+  },
+  {
+    "id": "T11",
+    "expected": 3,
+    "baseline": 3,
+    "procedures": [
+      "SIM-11",
+      "SIM-32"
+    ],
+    "single": {
+      "choice": 3,
+      "trace": [
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 3
+        }
+      ],
+      "tokens": 200,
+      "calls": 1,
+      "ms": 953.73
+    },
+    "panel": {
+      "choice": 2,
+      "trace": [
+        {
+          "role": "Vision analyst",
+          "sources": [
+            "Vision",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Shift investigator",
+          "sources": [
+            "Shift",
+            "Work orders"
+          ],
+          "vote": 2
+        },
+        {
+          "role": "Maintenance analyst",
+          "sources": [
+            "Work orders",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Procedure reviewer",
+          "sources": [
+            "Procedures",
+            "Shift"
+          ],
+          "vote": 3
+        },
+        {
+          "role": "Skeptic",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "challenge": 2
+        },
+        {
+          "role": "Quality lead",
+          "sources": [
+            "Vision",
+            "Shift",
+            "Work orders",
+            "Procedures"
+          ],
+          "vote": 2
+        }
+      ],
+      "tokens": 1478,
+      "calls": 10,
+      "ms": 8354.04
+    }
+  }
+]

@@ -4,6 +4,12 @@
 
 [Calibration study](#how-stable-is-the-threshold) · [Try the dashboard](#run-the-dashboard) · [Reproduce the benchmark](#reproduce-the-two-category-experiment)
 
+## Investigate a simulated shift
+
+Choose **Line 4** and **Faint scratch** in the [dashboard](#run-the-dashboard). Inspect the patch, review simulated maintenance events and compare a single investigator with a six-role panel. Export a report with source IDs and votes.
+
+**Result** · On 12 policy cases the panel scored 5/12, compared with 3/12 for a single investigator and 12/12 for the rules. Requiring an escalation reference raised procedure coverage from 9/12 to 12/12. The app keeps decisions under human review. [Experiment, limitations and replay instructions](INVESTIGATION.md)
+
 ![Synthetic panel examples, patch heatmaps and missed defect](demo.gif)
 
 ## Real inspection images

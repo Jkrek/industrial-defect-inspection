@@ -62,6 +62,14 @@ def rule(row):
     return matches[0] if len(matches) == 1 else 3
 
 
+def review_sources(row, retrieved):
+    """Mandatory escalation policy is independent of search ranking and model votes."""
+    if rule(row) != 3:
+        return retrieved
+    required = next(d for d in records()["manual"] if d["id"] == "SIM-90")
+    return [required] + [d for d in retrieved if d["id"] != required["id"]]
+
+
 def summary(alert):
     return "Detector threshold exceeded." if alert else "Below threshold. A faint defect may still be present."
 
@@ -84,6 +92,7 @@ def investigation(result, threshold, line, *, decide=None):
               "A reference shift coincides with camera work.",
               "An isolated lot coincides with a material change.",
               "The records lack one unambiguous pair of signals."][baseline]
-    return dict(line=line, shift=row["shift"], work=row["work"], options=OPTIONS, procedures=docs,
+    return dict(case=case, line=line, shift=row["shift"], work=row["work"], options=OPTIONS, procedures=review_sources(row, docs),
+                retrieved_ids=[d["id"] for d in docs],
                 rule=baseline, reason=reason, hotspot=dict(row=y+1, column=x+1, distance=peak),
                 analysis=analysis, review_required=True, synthetic=True)

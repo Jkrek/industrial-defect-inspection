@@ -12,6 +12,7 @@ from prometheus_client import CollectorRegistry, Counter, Histogram, generate_la
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
+from investigation import investigation
 from inspection import Inspector, ResNetPatches, benchmark, dataset, sample, texture
 
 
@@ -45,6 +46,10 @@ def create_app():
     def home():
         return send_file("index.html")
 
+    @app.get("/localPanel.js")
+    def panel_script():
+        return send_file("localPanel.js", mimetype="text/javascript")
+
     @app.get("/ready")
     def ready():
         return jsonify(ready=True)
@@ -74,6 +79,11 @@ def create_app():
             except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
                 return jsonify(error="Send PNG or JPEG bytes"), 400
         result = model.score(image)
+        if "line" in request.args:
+            try:
+                result["investigation"] = investigation(result, model.threshold, request.args["line"])
+            except ValueError:
+                return jsonify(error="Select L1, L2, L3 or L4"), 400
         alert = result["score"] > model.threshold
         with lock:
             history.append((alert, result["ms"]))

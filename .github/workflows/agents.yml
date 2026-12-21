@@ -1,8 +1,6 @@
 name: Triage evaluation
 on:
   workflow_dispatch:
-  push:
-    branches: [experiments/agent-eval]
 permissions:
   contents: read
 jobs:

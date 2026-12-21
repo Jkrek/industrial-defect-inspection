@@ -7,24 +7,109 @@ h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;margin:0}small,figcaptio
 button,label{display:inline-block;background:#183047;border:1px solid #40546e;border-radius:6px;color:inherit;padding:10px 16px;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
 button:hover,label:hover{background:#295072}section{display:grid;grid-template-columns:1fr 1fr;gap:4%}figure{margin:22px 0}canvas{width:100%;border-radius:8px}p{color:#bed0e3}
 input{max-width:100%}strong{color:#ffbe83}
+
+[hidden]{display:none!important}
+#case{border:1px solid #34465e;border-radius:14px;padding:22px;background:#111f32;margin:22px 0}
+#case h2{margin:4px 0;letter-spacing:-.03em;font-size:clamp(21px,4vw,32px)}
+#case h3{margin:0 0 6px;font-size:17px}#case p{margin:6px 0 14px}
+#case section{gap:12px;margin:18px 0}
+#case article{padding:16px;background:#0c1728;border-radius:10px}
+#case li{padding:9px 0;border-bottom:1px solid #2c4057;list-style:none}
+#case ul{padding:0}#case small{display:block;font-size:12px}
+#case summary{cursor:pointer;color:#76e5ca}
+select{color:inherit;background:#102137;border:1px solid #45637f;border-radius:5px;font:inherit;padding:6px 9px}
+button:disabled{opacity:.6;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #76e5ca}
+@media(max-width:680px){#case section{grid-template-columns:1fr}#case{padding:14px}figcaption{font-size:11px}}
 </style>
 <small>VISION LAB &nbsp; / &nbsp; 01</small><h1>Surface inspection</h1>
 <p id="mode"></p>
+<label>Simulated shift <select id="line">
+<option value="L3">Line 3 · Track marks</option><option value="L1">Line 1 · Reference drift</option>
+<option value="L2">Line 2 · Lot change</option><option value="L4">Line 4 · Conflicting signals</option>
+</select></label><br>
 <button onclick="run('good')">Clean panel</button><button onclick="run('scratch')">Scratched panel</button>
 <button onclick="run('faint')">Faint scratch</button>
 <label>Inspect file <input type="file" accept="image/png,image/jpeg" onchange="run('',this.files[0])"></label>
 <section><figure><canvas id="raw" width="256" height="256"></canvas><figcaption>INPUT</figcaption></figure>
 <figure><canvas id="map" width="256" height="256"></canvas><figcaption>LOCAL DISTANCE · HOTTER = HIGHER</figcaption></figure></section>
-<div id="result" role="status"></div><p id="stats"></p>
+<div id="result" role="status"></div>
+<div id="case" hidden>
+<small id="tag"></small><h2 id="action"></h2><p id="why"></p>
+<section><article><h3>Shift history</h3><p id="rate"></p><small id="signals"></small></article>
+<article><h3>Inspection evidence</h3><p id="peak"></p><small id="orders"></small></article></section>
+<h3>Relevant simulated procedures</h3><div id="docs"></div>
+<p><strong>Experimental votes</strong> · The panel matched 5 of 12 simulated cases. These votes never override the rule or clear a part.</p>
+<section><article><h3>Single investigator</h3><p id="single"></p></article>
+<article><h3>Quality panel</h3><p id="choice"></p><small id="kind"></small><strong id="disagree"></strong></article></section>
+<details open><summary>Evidence and votes</summary><ul id="votes"></ul></details>
+<button id="live" hidden>Run panel on this device</button><span role="status" id="progress"></span>
+<p>Simulation only. Shift records are fictional and independent of the image. The panel sees the detector alert, never the image. A reviewer must verify every follow-up.</p>
+<button id="review">Mark reviewed locally</button> <button id="save">Export report</button>
+</div><p id="stats"></p>
 <p>Experimental detector. Example panels are synthetic. Only compare inputs from the same distribution as the reference images.</p>
 <script>
 const el=id=>document.getElementById(id)
-let serial=0
+let serial=0, current=['scratch',undefined], active, investigation, localVote, reviewed=false
+const set=(id,text)=>{el(id).textContent=text}
+const showFlags=d=>Object.keys(d).filter(k=>d[k]===true).map(k=>k.replaceAll('_',' ')).join(' · ')||'No event recorded'
+function showPanel(c,panel,source){
+ set('choice',panel?c.options[panel.choice]:'No matching replay')
+ set('disagree',panel && panel.choice!==c.rule?'Disagrees with review rule':'')
+ set('kind',panel?source+' · '+panel.calls+' calls · '+(panel.ms/1000).toFixed(1)+'s':'')
+ el('votes').replaceChildren()
+ for(const step of panel?.trace||[]){
+  const li=document.createElement('li'),small=document.createElement('small')
+  li.textContent=step.role+' · '+(step.challenge!==undefined?'Questions “'+c.options[step.challenge]+'”':c.options[step.vote])
+  small.textContent=step.sources.join(' → ')
+  li.append(small)
+  el('votes').append(li)
+ }
+}
+function showCase(c){
+ investigation=c
+ const s=c.shift, h=c.hotspot
+ set('tag',c.line+' / SIMULATED SHIFT / RULE-BASED FOLLOW-UP')
+ set('action',c.options[c.rule]);set('why',c.reason)
+ set('rate',s.prior_flags+' → '+s.current_flags+' flags per '+s.per_shift+' inspections')
+ set('signals',showFlags(s));set('orders','Work orders · '+showFlags(c.work))
+ set('peak','Strongest patch at row '+h.row+', column '+h.column+' · '+h.distance.toFixed(4))
+ el('docs').replaceChildren(...c.procedures.map(d=>{
+  const p=document.createElement('p');p.textContent=d.id+' · '+d.text;return p}))
+ set('single',c.analysis.single?'Recorded Qwen · '+c.options[c.analysis.single.choice]:'No matching replay')
+ showPanel(c,c.analysis.panel,'Recorded Qwen')
+ reviewed=false;localVote=null;set('progress','');set('review','Mark reviewed locally')
+ el('review').disabled=false;el('case').hidden=false
+}
+el('line').onchange=()=>run(...current)
+el('review').onclick=()=>{reviewed=true;set('review','Reviewed on this device');el('review').disabled=true}
+el('save').onclick=()=>{
+ const blob=new Blob([JSON.stringify({investigation,localVote,reviewed,decision:el('result').textContent},null,2)],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='simulation-'+investigation.line+'.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+import('/localPanel.js').then(async mod=>{
+ if(!await mod.panelAvailable())return
+ el('live').hidden=false
+ el('live').onclick=async()=>{
+  const id=serial,c=investigation,ctrl=new AbortController()
+  active=ctrl;el('live').disabled=true
+  const timer=setTimeout(()=>ctrl.abort(),90000)
+  try{
+   const result=await mod.runPanel(c.case,name=>{if(id===serial)set('progress',name+'…')},ctrl.signal)
+   if(id!==serial)return
+   localVote=result;showPanel(c,result,'On device');set('progress','')
+   reviewed=false;set('review','Mark reviewed locally');el('review').disabled=false
+  }catch{if(id===serial)set('progress','No local decision. Original results retained.')}
+  finally{clearTimeout(timer);if(id===serial)el('live').disabled=false}
+ }
+}).catch(()=>{})
 async function run(example,body){
  const id=++serial
+ current=[example,body];active?.abort();el('case').hidden=true;el('live').disabled=false
  el('result').textContent='Scoring…'
+ el('stats').textContent=''
  try{
- const r=await fetch('/inspect?example='+example,{method:'POST',body})
+ const r=await fetch('/inspect?example='+example+'&line='+el('line').value,{method:'POST',body})
  if(!r.ok)throw Error('Use a PNG or JPEG under 4 MiB and 12 megapixels.')
  const data=await r.json(),im=new Image()
  im.src='data:image/png;base64,'+data.preview
@@ -38,6 +123,7 @@ async function run(example,body){
  ctx.fillStyle='rgba(255,72,12,'+Math.min(.9,.38*v/Math.max(data.threshold,1e-9))+')'
  ctx.fillRect(x*16,y*16,16,16)}))
  el('result').textContent=(data.alert?'Review':'Within threshold')+' · Score '+data.score.toFixed(4)+' / threshold '+data.threshold.toFixed(4)+' · '+data.ms.toFixed(2)+' ms'
+ showCase(data.investigation)
  el('stats').textContent='Last '+m.count+' requests · '+m.alerts+' flagged · p95 '+m.p95_ms.toFixed(2)+' ms'
  }catch(e){if(id===serial)el('result').textContent=e.message}
 }

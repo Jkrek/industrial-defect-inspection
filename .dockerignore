@@ -5,3 +5,10 @@
 !index.html
 
 !calibration.py
+!investigation.py
+!council.py
+!line_records.json
+!localPanel.js
+!benchmarks/
+benchmarks/*
+!benchmarks/investigations.json
