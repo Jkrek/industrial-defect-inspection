@@ -1,0 +1,14 @@
+{
+  "manual": [
+    {"id":"SIM-11","text":"For a repeated track after guide work, request a guide alignment check and compare the track against retained samples."},
+    {"id":"SIM-24","text":"After camera work with reference drift, request a camera and lighting check against a reference panel."},
+    {"id":"SIM-32","text":"For an isolated lot after a material change, compare samples from the new material lot and prior lot."},
+    {"id":"SIM-90","text":"For conflicting or insufficient evidence, escalate for additional evidence and independent review. Do not assign a cause."}
+  ],
+  "lines": [
+    {"id":"L3","shift":{"prior_flags":2,"current_flags":17,"per_shift":200,"repeated_track":true,"reference_drift":false,"isolated_lot":false},"work":{"guide_change":true,"camera_change":false,"lot_change":true}},
+    {"id":"L1","shift":{"prior_flags":4,"current_flags":22,"per_shift":200,"repeated_track":false,"reference_drift":true,"isolated_lot":false},"work":{"guide_change":false,"camera_change":true,"lot_change":false}},
+    {"id":"L2","shift":{"prior_flags":1,"current_flags":8,"per_shift":200,"repeated_track":false,"reference_drift":false,"isolated_lot":true},"work":{"guide_change":true,"camera_change":false,"lot_change":true}},
+    {"id":"L4","shift":{"prior_flags":2,"current_flags":13,"per_shift":200,"repeated_track":true,"reference_drift":true,"isolated_lot":false},"work":{"guide_change":true,"camera_change":true,"lot_change":false}}
+  ]
+}
